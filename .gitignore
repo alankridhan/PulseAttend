@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.coverage
+
+# Environment and secrets
+.env
+.env.*.local
+
+# Local database and biometric/media data
+instance/
+*.sqlite
+*.sqlite3
+*.db
+biometric_data/
+face_samples/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
