@@ -54,8 +54,6 @@ def init_db():
         connection.execute("PRAGMA foreign_keys = ON")
         connection.executescript(SCHEMA)
 
-try:
-    from flask import current_app
-    current_app.teardown_appcontext(close_db)
-except RuntimeError:
-    pass
+if __name__ == "__main__":
+    init_db()
+    print(f"PulseAttend database initialized at: {database_path()}")
