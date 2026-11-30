@@ -1,10 +1,11 @@
 """PulseAttend Flask application."""
 from datetime import date
 from flask import Flask, jsonify, render_template, request
-from database.db import get_db, init_db
+from database.db import close_db, get_db, init_db
 
 app = Flask(__name__)
 app.config["JSON_SORT_KEYS"] = False
+app.teardown_appcontext(close_db)
 
 @app.before_request
 def ensure_database():
