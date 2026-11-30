@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>PulseAttend — Attendance Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="/"><span class="brand-mark">P</span><span>PulseAttend<small>SMART ATTENDANCE</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav active" href="/">▦ <span>Overview</span></a>
+      <a class="nav" href="#students">♙ <span>Students</span></a>
+      <a class="nav" href="#attendance">◷ <span>Attendance</span></a>
+      <div class="side-note"><strong>Local-first</strong><p>Your records stay in your local SQLite database.</p></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><p class="eyebrow">ATTENDANCE MANAGEMENT</p><h1>Overview</h1></div><div class="today" id="today-label">Today</div></header>
+      <section class="welcome"><div><p class="eyebrow">PULSEATTEND / DASHBOARD</p><h2>Make every day count.</h2><p>Manage your student roster and keep attendance organised.</p></div><div class="pulse-art">◉</div></section>
+      <section class="stats">
+        <article class="stat"><span>Total students</span><strong id="total-students">—</strong><small>Registered in your roster</small></article>
+        <article class="stat"><span>Marked today</span><strong id="marked-today">—</strong><small>Attendance records today</small></article>
+        <article class="stat"><span>Present today</span><strong id="present-today">—</strong><small>Students marked present</small></article>
+        <article class="stat"><span>Attendance rate</span><strong id="attendance-rate">—</strong><small>Present / total students</small></article>
+      </section>
+      <section class="columns">
+        <article class="panel" id="students">
+          <div class="panel-head"><div><p class="eyebrow">ROSTER</p><h3>Register a student</h3></div><span class="panel-icon">＋</span></div>
+          <form id="student-form" class="form-grid">
+            <label>Student name<input name="name" placeholder="e.g. Asha Menon" required maxlength="100"></label>
+            <label>Roll number<input name="roll_number" placeholder="e.g. CS2026-014" required maxlength="40"></label>
+            <label class="full">Email <span class="optional">(optional)</span><input name="email" type="email" placeholder="student@example.com" maxlength="120"></label>
+            <button class="button full" type="submit">Add student <span>→</span></button>
+          </form>
+          <p class="feedback" id="student-feedback" role="status"></p>
+        </article>
+        <article class="panel" id="attendance">
+          <div class="panel-head"><div><p class="eyebrow">CHECK-IN</p><h3>Mark attendance</h3></div><span class="panel-icon">◷</span></div>
+          <form id="attendance-form" class="form-grid">
+            <label class="full">Student roll number<input name="roll_number" placeholder="Enter registered roll number" required></label>
+            <label class="full">Attendance status<select name="status"><option value="present">Present</option><option value="late">Late</option><option value="absent">Absent</option></select></label>
+            <button class="button full" type="submit">Save attendance <span>→</span></button>
+          </form>
+          <p class="feedback" id="attendance-feedback" role="status"></p>
+        </article>
+      </section>
+      <section class="panel roster-panel">
+        <div class="panel-head"><div><p class="eyebrow">DIRECTORY</p><h3>Student roster</h3></div><button class="text-button" id="refresh-button" type="button">↻ Refresh</button></div>
+        <div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>ROLL NUMBER</th><th>EMAIL</th><th>ATTENDANCE DAYS</th></tr></thead><tbody id="student-list"><tr><td colspan="4" class="empty">Loading students…</td></tr></tbody></table></div>
+      </section>
+      <footer>PulseAttend <span>·</span> Educational prototype · Data stored locally</footer>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>
